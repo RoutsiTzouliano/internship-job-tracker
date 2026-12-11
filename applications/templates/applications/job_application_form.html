@@ -1,0 +1,11 @@
+<h1>Αίτηση για {{ job.title }}</h1>
+<p>Εταιρεία: {{ job.company.name }}</p>
+
+<form method="post" enctype="multipart/form-data"><!-- Επιτρέπει στον browser να στείλει αρχεία -->
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">Υποβολή αίτησης</button>
+</form>
+
+<a href="{% url 'job_detail' job.pk %}">Επιστροφή στην αγγελία</a>

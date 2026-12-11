@@ -1,0 +1,14 @@
+{% for message in messages %}
+    <p>{{ message }}</p>
+{% endfor %}
+
+<h1> Job Details </h1>
+<p><strong>Title:</strong> {{ job.title }}</p>
+<p><strong>Company:</strong> {{ job.company.name }}</p>
+<p><strong>Description:</strong> {{ job.description }}</p>
+<p><strong>Position Type:</strong> {{ job.position_type }}</p>
+
+{% if user.is_authenticated %}
+    <a href="{% url 'job_application_create' job.pk %}">Κάνε αίτηση για αυτή τη θέση</a>
+
+{% endif %}

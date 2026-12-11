@@ -101,6 +101,7 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
+MEDIA_ROOT = BASE_DIR / "media"#οριζω το path για τα αρχεια που θα ανεβαζουν οι χρηστες
 
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/

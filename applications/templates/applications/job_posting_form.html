@@ -1,0 +1,7 @@
+<h1>Publish a job posting</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Publish</button>
+</form>
