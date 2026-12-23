@@ -1,12 +1,57 @@
+"""Φόρμες δημοσίευσης αγγελιών και διαχείρισης αιτήσεων."""
+
 from django import forms
-from .models import Application, JobPosting
 from django.core.validators import FileExtensionValidator
 
-class ApplicationForm(forms.ModelForm):
-    class Meta:
+from .models import Application, JobPosting
 
+
+class JobPostingForm(forms.ModelForm):
+    """Συλλέγει τα στοιχεία αγγελίας που συμπληρώνει η εταιρεία."""
+
+    class Meta:
+        model = JobPosting
+
+        # Η εταιρεία ορίζεται στο view από τον συνδεδεμένο λογαριασμό.
+        fields = [
+            "title",
+            "description",
+            "position_type",
+        ]
+
+
+class JobApplicationForm(forms.ModelForm):
+    """Συλλέγει μήνυμα και υποχρεωτικό βιογραφικό για αίτηση σε αγγελία."""
+
+    # Το μοντέλο επιτρέπει κενό αρχείο για παλιές και χειροκίνητες αιτήσεις.
+    # Η συγκεκριμένη φόρμα απαιτεί επισύναψη σε κάθε νέα υποβολή.
+    resume = forms.FileField(
+        required=True,
+        # Ελέγχει την κατάληξη του ονόματος, όχι το περιεχόμενο του αρχείου.
+        validators=[
+            FileExtensionValidator(allowed_extensions=["pdf"]),
+        ],
+        # Καθοδηγεί τον επιλογέα αρχείων του browser προς αρχεία PDF.
+        widget=forms.ClearableFileInput(attrs={"accept": ".pdf"}),
+    )
+
+    class Meta:
         model = Application
 
+        # Ο χρήστης, η αγγελία και η ημερομηνία συμπληρώνονται στο view.
+        fields = [
+            "notes",
+            "resume",
+        ]
+
+
+class ApplicationForm(forms.ModelForm):
+    """Χρησιμοποιείται στη χειροκίνητη καταχώριση και επεξεργασία αιτήσεων."""
+
+    class Meta:
+        model = Application
+
+        # Ο ιδιοκτήτης της αίτησης ορίζεται ή ελέγχεται στο αντίστοιχο view.
         fields = [
             "company",
             "position",
@@ -15,34 +60,7 @@ class ApplicationForm(forms.ModelForm):
             "notes",
         ]
 
+        # Το HTML input τύπου date εμφανίζει τον επιλογέα ημερομηνίας του browser.
         widgets = {
             "application_date": forms.DateInput(attrs={"type": "date"}),
         }
-
-
-
-class JobPostingForm(forms.ModelForm):
-    class Meta:
-
-        model = JobPosting
-
-        fields = [
-            "title",
-            "description",
-            "position_type",
-
-        ]
-
-
-class JobApplicationForm(forms.ModelForm):
-    resume = forms.FileField(
-        required=True,   #αν καποιος κανει υποβολη χωρις βιογραφικο θα του βγαζει error και (form.is_valid επιστρεφει false )
-        validators=[FileExtensionValidator(allowed_extensions=["pdf"])],
-        widget=forms.ClearableFileInput(attrs={"accept": ".pdf"}),
-)
-    class Meta:
-        model = Application
-        fields = [
-            "notes",
-            "resume",
-        ]
